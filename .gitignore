@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+outputs/
+third_party/
+*.npz
+*.zip
