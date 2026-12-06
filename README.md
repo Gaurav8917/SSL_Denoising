@@ -19,6 +19,7 @@ and for the analysis plots, never by the method.
 | `baselines.py` | extra baselines: tuned BM3D, NLM, ZS-N2N, TV, wavelet (BayesShrink), Perona-Malik, WNNM |
 | `metrics.py` | PSNR (body mask, no clipping), SSIM, retained noise, residual correlation |
 | `00_check_env.py` ... `09_paper_assets.py` | the numbered steps (run in order) |
+| `11_step_by_step.py` | one picture per step (body mask, flat patches, NPS, filter, whitened, split, recoloured, correlation) |
 | `10_single_image_demo.py` | decorrelation on one slice: noise correlation before and after whitening (no training) |
 
 ## Setup
@@ -65,6 +66,12 @@ Output: `outputs/demo/demo_<kernel>_<patient>_s<slice>.{png,pdf,json}`. The nois
 the filter itself uses only the noisy slice.
 
 ![demo](docs/demo_B30_L109.png)
+
+To see every step as its own picture (input, body mask, flat patches, noise spectrum, filter, whitened, split, recoloured, correlation):
+```bat
+python 11_step_by_step.py --kernel B30 --patient L096
+```
+Output: `outputs/steps/step01_...step09_*.png` and `overview.png`.
 
 ## Notes
 - PSNR is computed inside the body mask without clipping, peak = window width (400 and 1400 HU), against the full-dose scan.
