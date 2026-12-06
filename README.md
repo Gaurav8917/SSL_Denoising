@@ -19,7 +19,7 @@ and for the analysis plots, never by the method.
 | `baselines.py` | extra baselines: tuned BM3D, NLM, ZS-N2N, TV, wavelet (BayesShrink), Perona-Malik, WNNM |
 | `metrics.py` | PSNR (body mask, no clipping), SSIM, retained noise, residual correlation |
 | `00_check_env.py` ... `09_paper_assets.py` | the numbered steps (run in order) |
-| `10_single_image_demo.py` | one slice end to end: correlation before, our method, correlation after (for talks) |
+| `10_single_image_demo.py` | decorrelation on one slice: noise correlation before and after whitening (no training) |
 
 ## Setup
 ```bat
@@ -54,16 +54,17 @@ Every run is resumable (finished rows in `metrics.csv` are skipped).
 (keys such as `B30_bm3d`, `B30_tv`, `B30_pm`; missing keys use the defaults in the script). The scales used in the paper are
 not stored in this repository, so write them down if you want exactly the same baseline numbers.
 
-## One slice, step by step (for a talk)
+## Show the decorrelation on one slice (for a talk)
 ```bat
 python 10_single_image_demo.py --kernel B30 --patient L096
 ```
-It takes one noisy slice, plots the correlation between the noise of the two sub-images for a plain split, builds the
-whitening filter from the slice itself, plots the correlation again for the whitened views, trains the denoiser on the
-whitened views, and shows the denoised slice with the noise power spectrum before and after.
-Use `--no_train` for the correlation plots only (no GPU needed), `--epochs 100` for a quick check, `--slice N` to pick a slice.
-Output: `outputs/demo/demo_<kernel>_<patient>_s<slice>.{png,pdf,json}`.
+No training and no GPU needed (a few seconds). It takes one noisy slice, plots the correlation between the noise of the
+two sub-images for a plain split, builds the whitening filter from the slice itself, and plots the correlation again for the
+whitened views. Use `--slice N` to pick a slice and `--kernel D45` for the other kernel.
+Output: `outputs/demo/demo_<kernel>_<patient>_s<slice>.{png,pdf,json}`. The noise in the plots is quarter-dose minus full-dose;
+the filter itself uses only the noisy slice.
 
+![demo](docs/demo_B30_L109.png)
 
 ## Notes
 - PSNR is computed inside the body mask without clipping, peak = window width (400 and 1400 HU), against the full-dose scan.
